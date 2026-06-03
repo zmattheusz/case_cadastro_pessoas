@@ -1,0 +1,149 @@
+.person-form {
+  background: #fff;
+  border-radius: 12px;
+  padding: 40px;
+  max-width: 720px;
+  margin: 0 auto;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.08);
+}
+
+.person-form__title {
+  font-size: 24px;
+  font-weight: 700;
+  color: #1a1a2e;
+  margin-bottom: 6px;
+}
+
+.person-form__subtitle {
+  font-size: 14px;
+  color: #888;
+  margin-bottom: 32px;
+}
+
+.person-form__server-error {
+  background: #fff0f0;
+  border: 1px solid #f5c6c6;
+  border-radius: 8px;
+  padding: 12px 16px;
+  color: #dc3545;
+  font-size: 14px;
+  margin-bottom: 24px;
+}
+
+.person-form__fieldset {
+  border: 1px solid #eee;
+  border-radius: 8px;
+  padding: 24px;
+  margin-bottom: 24px;
+}
+
+.person-form__fieldset legend {
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #003399;
+  padding: 0 8px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.form-group + .form-group {
+  margin-top: 16px;
+}
+
+.form-row {
+  display: flex;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.form-row .form-group {
+  margin-top: 0;
+}
+
+.form-group--cep {
+  flex: 1.5;
+}
+
+label {
+  font-size: 13px;
+  font-weight: 500;
+  color: #555;
+}
+
+.form-optional {
+  font-weight: 400;
+  color: #aaa;
+}
+
+input {
+  padding: 10px 14px;
+  border: 1.5px solid #ddd;
+  border-radius: 8px;
+  font-size: 15px;
+  font-family: inherit;
+  color: #333;
+  transition: border-color 0.2s;
+  width: 100%;
+}
+
+input:focus {
+  outline: none;
+  border-color: #003399;
+}
+
+input.error {
+  border-color: #dc3545;
+}
+
+.form-error {
+  font-size: 12px;
+  color: #dc3545;
+}
+
+.form-hint {
+  font-size: 12px;
+  color: #888;
+}
+
+.person-form__submit {
+  width: 100%;
+  padding: 15px;
+  background: #EC7000;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s;
+  margin-top: 8px;
+}
+
+.person-form__submit:hover:not(:disabled) {
+  background: #C55900;
+}
+
+.person-form__submit:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+  .person-form {
+    padding: 24px 16px;
+  }
+  .form-row {
+    flex-direction: column;
+    gap: 0;
+  }
+  .form-row .form-group {
+    margin-top: 16px;
+  }
+}

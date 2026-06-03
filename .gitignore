@@ -1,0 +1,23 @@
+# Java / Maven
+backend/target/
+backend/.jdk/
+*.class
+*.jar
+*.war
+
+# Node
+frontend/node_modules/
+frontend/dist/
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+.claude/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Estudo pessoal — não faz parte da entrega
+ENTENDENDO_O_PROJETO.md

@@ -1,0 +1,22 @@
+spring:
+  datasource:
+    # DB_HOST vem do docker-compose. Se rodar local sem Docker, usa "localhost" como padrão.
+    url: jdbc:postgresql://${DB_HOST:localhost}:5432/cadastro_db
+    username: ${DB_USER:cadastro_user}
+    password: ${DB_PASS:cadastro_pass}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+    show-sql: false
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+server:
+  port: 8080

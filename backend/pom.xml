@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <modelVersion>4.0.0</modelVersion>
+
+    <!--
+        Spring Boot Parent: herda configurações padrão de build,
+        versões de dependências compatíveis entre si e plugins Maven.
+        Isso evita conflitos de versão (o "dependency hell").
+    -->
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>3.3.0</version>
+    </parent>
+
+    <groupId>com.iam</groupId>
+    <artifactId>cadastro</artifactId>
+    <version>0.0.1-SNAPSHOT</version>
+    <name>cadastro</name>
+    <description>Case Técnico — Cadastro de Pessoas com geração de login</description>
+
+    <properties>
+        <java.version>21</java.version>
+    </properties>
+
+    <dependencies>
+
+        <!--
+            spring-boot-starter-web: tudo para criar uma API REST.
+            Inclui o Tomcat embutido (servidor HTTP), Jackson (JSON)
+            e o Spring MVC (roteamento de endpoints).
+        -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+
+        <!--
+            spring-boot-starter-data-jpa: abstração sobre o banco de dados.
+            Com JPA (Java Persistence API) você escreve classes Java
+            e ele gera/executa o SQL por baixo. Usa Hibernate internamente.
+        -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-data-jpa</artifactId>
+        </dependency>
+
+        <!--
+            spring-boot-starter-validation: anotações de validação como
+            @NotBlank, @Email, @Pattern diretamente nos DTOs.
+            Evita validação manual com if/else em todo lugar.
+        -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-validation</artifactId>
+        </dependency>
+
+        <!--
+            postgresql: driver JDBC que permite ao Java se comunicar
+            com o PostgreSQL. O JPA usa esse driver internamente.
+        -->
+        <dependency>
+            <groupId>org.postgresql</groupId>
+            <artifactId>postgresql</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+
+        <!--
+            flyway: gerenciador de migrations de banco de dados.
+            Você escreve arquivos SQL versionados (V1__, V2__...)
+            e o Flyway aplica automaticamente ao subir a aplicação.
+            Garante que o schema do banco esteja sempre na versão certa.
+        -->
+        <dependency>
+            <groupId>org.flywaydb</groupId>
+            <artifactId>flyway-core</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.flywaydb</groupId>
+            <artifactId>flyway-database-postgresql</artifactId>
+        </dependency>
+
+        <!--
+            lombok: elimina código repetitivo (getters, setters, construtores).
+            Com @Data ou @Builder você escreve a classe, ele gera o resto
+            em tempo de compilação via annotation processing.
+        -->
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <optional>true</optional>
+        </dependency>
+
+        <!--
+            spring-boot-starter-test: JUnit 5, Mockito, AssertJ.
+            Tudo que precisa para escrever testes unitários e de integração.
+        -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+
+    </dependencies>
+
+    <build>
+        <plugins>
+            <!--
+                spring-boot-maven-plugin: empacota a aplicação como um
+                JAR executável ("fat jar") com todas as dependências dentro.
+                Comando: mvn package → gera target/cadastro.jar
+            -->
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+                <configuration>
+                    <excludes>
+                        <exclude>
+                            <groupId>org.projectlombok</groupId>
+                            <artifactId>lombok</artifactId>
+                        </exclude>
+                    </excludes>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+
+</project>
